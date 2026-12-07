@@ -47,8 +47,8 @@ const IMAGES: TiltedGridImage[] = [
     alt: "KIIT MUN conference platform mockup",
   },
   {
-    src: `${CDN}/Nexus%20AI.png`,
-    alt: "Nexus AI assistant mockup",
+    src: "/projects/kaizen/screen_dark_mode.png",
+    alt: "Kaizen AI academic intelligence platform mockup",
   },
   {
     src: `${CDN}/Verinews.png`,

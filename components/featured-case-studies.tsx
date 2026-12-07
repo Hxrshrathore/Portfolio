@@ -44,19 +44,17 @@ const CASE_STUDY_METAS: Record<string, {
       </div>
     ),
   },
-  "nexus-ai": {
-    label: "Nexus AI",
+  "kaizen-ai": {
+    label: "Kaizen AI",
     tags: [
-      { text: "AI Integration", color: "text-purple-400" },
-      { text: "LLM Streaming", color: "text-zinc-400" },
-      { text: "SSE", color: "text-zinc-400" },
+      { text: "Hybrid SLM", color: "text-emerald-400" },
+      { text: "Knapsack Optimizer", color: "text-zinc-400" },
+      { text: "Next.js 16", color: "text-zinc-400" },
     ],
-    bgImage: "https://pub-546a6f9534fa4f7abd35b1c5c23bb394.r2.dev/projects/Nexus%20AI.png",
+    bgImage: "/projects/kaizen/screen_dark_mode.png",
     logo: (
-      <div className="w-8 h-8 rounded-xl bg-purple-500/25 border border-purple-400/40 flex items-center justify-center shadow-lg">
-        <svg className="w-5 h-5 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-        </svg>
+      <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center overflow-hidden p-1 shadow-lg">
+        <img src="/logo/kaizen-lime.png" alt="Kaizen AI" className="w-full h-full object-contain" />
       </div>
     ),
   },
@@ -286,7 +284,7 @@ export default function FeaturedCaseStudies() {
               {pair1.map((study, idx) => renderCard(study, idx))}
             </motion.div>
 
-            {/* Pair 2: Second 2 Folders (Nexus AI & RCOE Rajasthan) */}
+            {/* Pair 2: Second 2 Folders (Kaizen AI & RCOE Rajasthan) */}
             <motion.div
               style={{
                 opacity: pair2Opacity,
@@ -328,7 +326,7 @@ export default function FeaturedCaseStudies() {
               {caseStudies[1] && renderCard(caseStudies[1], 1)}
             </motion.div>
 
-            {/* Card 2: Nexus AI */}
+            {/* Card 2: Kaizen AI */}
             <motion.div
               style={{
                 opacity: mCard2Opacity,

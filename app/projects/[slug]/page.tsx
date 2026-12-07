@@ -10,9 +10,13 @@ interface ProjectPageProps {
 
 export async function generateStaticParams() {
   const projects = await getAllProjects()
-  return projects.map((project) => ({
+  const params = projects.map((project) => ({
     slug: project.slug,
   }))
+  if (projects.some((p) => p.slug === "kaizen-ai") && !projects.some((p) => p.slug === "nexus-ai")) {
+    params.push({ slug: "nexus-ai" })
+  }
+  return params
 }
 
 export async function generateMetadata({ params }: ProjectPageProps) {

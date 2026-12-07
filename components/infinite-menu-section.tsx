@@ -83,18 +83,23 @@ const portfolioItems: PortfolioItem[] = [
     overview: "High-performance festival gateway serving thousands of attendees with real-time schedule filtering and high-impact motion architecture.",
   },
   {
-    image: "/rip/frame8.png",
-    logo: "/logo/pandav.png",
-    link: "/projects/nexus-ai",
-    title: "Nexus AI",
-    description: "Applied LLM context and workflow assistant",
-    projectImage: "/rip/frame8.png",
-    category: "Applied AI Platform",
-    role: "Applied AI Engineer",
-    organization: "Independent Lab",
-    stack: ["Next.js", "TypeScript", "LLM APIs", "SSE Streaming"],
-    deliverables: ["Streaming Token Engine", "Structured Schema Parsing", "Context Pipeline"],
-    overview: "Context-aware AI assistant leveraging streaming token interfaces, structured schema extraction, and resilient model fallback handling.",
+    image: "/projects/kaizen/screen_mobile_simulator.png",
+    logo: "/logo/kaizen-lime.png",
+    link: "/projects/kaizen-ai",
+    title: "Kaizen AI",
+    description: "4-tier hybrid academic intelligence, Knapsack exam synthesis & biometric burnout co-pilot",
+    projectImage: "/projects/kaizen/screen_dark_mode.png",
+    category: "Applied AI & Systems Platform",
+    role: "Lead Full-Stack & Applied AI Systems Architect",
+    organization: "KIIT School of Electronics Engineering",
+    stack: ["Next.js 16", "TypeScript", "FastAPI", "Llama-3.2-3B", "Prisma", "Neon", "Upstash Redis"],
+    deliverables: [
+      "Zero-Upload Client PDF Parser",
+      "Knapsack Paper & Jaccard Verifier",
+      "Hybrid Local SLM + Cloud Router",
+      "<250ms Biometric Burnout Engine"
+    ],
+    overview: "Privacy-first academic platform parsing SAP transcripts locally via pdfjs-dist (DPDP 2023 compliant), orchestrating a 4-bit Q4_K_M Llama-3.2-3B FastAPI router (8.4 tok/s) with cloud Nemotron-30B / Gemini fallbacks, and verifying PYQ papers with 82.03% mean Jaccard provenance across 6/6 evaluation subjects.",
   },
   {
     image: "/rip/frame1.png",
@@ -184,6 +189,45 @@ const portfolioItems: PortfolioItem[] = [
 
 // Deterministic telemetry points for each project architecture & engineering performance
 const getProjectTelemetry = (item: PortfolioItem) => {
+  if (item.title === "Kaizen AI") {
+    return [
+      {
+        subject: "Eval",
+        fullLabel: "6-Subject Paper Synthesis",
+        score: 100,
+        detail: "Full-Paper Constraint Pass",
+        unit: "6/6 Pass",
+      },
+      {
+        subject: "Match",
+        fullLabel: "Jaccard PYQ Provenance",
+        score: 82,
+        detail: "75.1%–88.0% Range",
+        unit: "82.03%",
+      },
+      {
+        subject: "Speed",
+        fullLabel: "Local Q4_K_M SLM Throughput",
+        score: 88,
+        detail: "Llama-3.2-3B FastAPI",
+        unit: "8.4 tok/s",
+      },
+      {
+        subject: "Risk",
+        fullLabel: "Biometric Burnout Scoring",
+        score: 96,
+        detail: "HealthKit & Fit Webhook",
+        unit: "<250ms",
+      },
+      {
+        subject: "Privacy",
+        fullLabel: "Server Raw PDF Persistence",
+        score: 100,
+        detail: "pdfjs-dist Edge Parsing",
+        unit: "0 Uploads",
+      },
+    ]
+  }
   const isAI = item.category.toLowerCase().includes("ai")
   const stackSummary = item.stack.slice(0, 2).join(" • ")
   const topDeliverable = item.deliverables[0] || "Custom Architecture"

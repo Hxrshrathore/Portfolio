@@ -47,7 +47,7 @@ const rawProjects = [
   { sno: 18, type: "Hemsida", tags: "des+dev", lang: "TypeScript", name: "Katulaiya Play School", liveLink: "https://kautilyaglobalschool.com/", status: "ARCHIVED", dates: "July'25", github: "" },
   { sno: 19, type: "Hemsida", tags: "des+dev", lang: "TypeScript", name: "Bikash Vidalya", liveLink: "https://www.bikashvidyalaya.com/", status: "ARCHIVED", dates: "Apr'25", github: "" },
   { sno: 20, type: "Freelance", tags: "des+dev", lang: "TypeScript", name: "RCOE Rajasthan", liveLink: "", status: "ARCHIVED", dates: "Legacy", github: "" },
-  { sno: 21, type: "Project", tags: "des+dev, AI", lang: "TypeScript", name: "Nexus AI", liveLink: "https://nexus-ai-v1-3.vercel.app/", status: "BUILDING", dates: "Legacy", github: "" },
+  { sno: 21, type: "Project", tags: "des+dev, AI", lang: "TypeScript", name: "Kaizen AI", liveLink: "https://kaizen-topaz-six.vercel.app/", status: "ACTIVE", dates: "2025 - 2026", github: "https://github.com/Hxrshrathore/Kaizen" },
   { sno: 22, type: "Project", tags: "des+dev", lang: "TypeScript", name: "Verinews", liveLink: "https://verinews-jade.vercel.app/", status: "BUILDING", dates: "Legacy", github: "" },
   { sno: 23, type: "Prototype", tags: "des+dev", lang: "TypeScript", name: "Precollege 1", liveLink: "https://precollege-nine.vercel.app/", status: "PROTOTYPE", dates: "Legacy", github: "" },
   { sno: 24, type: "Prototype", tags: "des+dev", lang: "TypeScript", name: "Precollege 2", liveLink: "https://precollegev2.vercel.app/", status: "PROTOTYPE", dates: "Legacy", github: "" },

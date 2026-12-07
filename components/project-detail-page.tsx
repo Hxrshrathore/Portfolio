@@ -18,7 +18,7 @@ import { CaseStudyCharts } from "@/components/case-study-charts"
 import CountUp from "@/components/ui/count-up"
 import { usePageTransition } from "@/components/page-transition"
 import { cn } from "@/lib/utils"
-import { CheckCircle2, Cpu, Database, ShieldCheck, Terminal, Layers } from "lucide-react"
+import { CheckCircle2, Cpu, Database, ShieldCheck, Terminal, Layers, Play, Activity, Bug } from "lucide-react"
 
 const Hyperspeed = dynamic(() => import("@/components/hyperspeed"), {
   ssr: false,
@@ -38,7 +38,9 @@ export default function ProjectDetailPage({ project, relatedProjects = [] }: Pro
     setMounted(true)
   }, [])
 
-  const engineering = FEATURED_CASE_STUDIES[project.slug.toLowerCase()]
+  const engineering =
+    FEATURED_CASE_STUDIES[project.slug.toLowerCase()] ??
+    (project.slug.toLowerCase() === "nexus-ai" ? FEATURED_CASE_STUDIES["kaizen-ai"] : undefined)
 
   const renderProcessContent = (contentType?: string) => {
     if (!contentType) return null
@@ -93,6 +95,17 @@ export default function ProjectDetailPage({ project, relatedProjects = [] }: Pro
           </div>
         )
       default:
+        if (contentType.startsWith("/") || contentType.startsWith("http")) {
+          return (
+            <div className="flex h-full w-full items-center justify-center bg-zinc-950 rounded-lg overflow-hidden">
+              <img
+                src={contentType}
+                className="h-full w-full object-cover"
+                alt="Process stage screenshot"
+              />
+            </div>
+          )
+        }
         return (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gray-600 to-gray-800 text-white rounded-lg">
             <span className="text-lg font-semibold">Process Step</span>
@@ -299,7 +312,7 @@ export default function ProjectDetailPage({ project, relatedProjects = [] }: Pro
             </motion.div>
           </div>
 
-          {/* Large Image Showcase */}
+          {/* Large Video or Image Showcase */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -308,14 +321,39 @@ export default function ProjectDetailPage({ project, relatedProjects = [] }: Pro
             className="mt-24 relative group"
           >
             <div className="absolute -inset-4 bg-gradient-to-b from-white/10 to-transparent blur-2xl opacity-20 group-hover:opacity-30 transition-opacity duration-1000" />
-            <div className="relative overflow-hidden rounded-3xl border border-white/10">
-              <img
-                src={project.heroImage || project.image}
-                alt={project.title}
-                className="w-full aspect-video object-cover transition-transform duration-1000 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            </div>
+            {engineering?.videoDemo ? (
+              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-950">
+                <div className="flex items-center justify-between px-6 py-3 border-b border-white/10 bg-black/60 backdrop-blur-sm">
+                  <div className="flex items-center gap-2.5">
+                    <Play className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-300">
+                      Live Product Walkthrough Capture
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-mono text-zinc-500">1920x934 · MP4</span>
+                </div>
+                <video
+                  src={engineering.videoDemo.src}
+                  poster={engineering.videoDemo.poster || project.heroImage || project.image}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full aspect-video object-cover bg-black"
+                />
+                <div className="px-6 py-4 border-t border-white/5 bg-black/70">
+                  <p className="text-xs text-zinc-400 font-light">{engineering.videoDemo.caption}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="relative overflow-hidden rounded-3xl border border-white/10">
+                <img
+                  src={project.heroImage || project.image}
+                  alt={project.title}
+                  className="w-full aspect-video object-cover transition-transform duration-1000 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
@@ -405,6 +443,110 @@ export default function ProjectDetailPage({ project, relatedProjects = [] }: Pro
                 ))}
               </div>
             </div>
+
+            {/* User Issues Found & Engineering Resolutions (When Present) */}
+            {engineering.userIssuesResolved && engineering.userIssuesResolved.length > 0 && (
+              <div className="p-8 rounded-2xl border border-white/10 bg-white/[0.02] mb-12">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/5">
+                  <div className="flex items-center gap-3">
+                    <Bug className="w-5 h-5 text-rose-400" />
+                    <h3 className="text-lg font-bold text-white">User Friction & Production Bug Postmortems</h3>
+                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                    Field Testing & Git Telemetry
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {engineering.userIssuesResolved.map((item, idx) => (
+                    <div key={idx} className="p-5 rounded-xl border border-white/5 bg-black/50 space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <h4 className="text-sm font-semibold text-white">{item.issue}</h4>
+                        <span className="shrink-0 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-300">
+                          {item.evidence}
+                        </span>
+                      </div>
+                      <p className="text-xs text-rose-300/80 leading-relaxed font-light">
+                        <strong className="text-zinc-300 font-medium">Root Cause:</strong> {item.rootCause}
+                      </p>
+                      <p className="text-xs text-zinc-400 leading-relaxed font-light">
+                        <strong className="text-emerald-300 font-medium">Resolution:</strong> {item.resolution}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Architecture Diagrams & System Pipelines (When Present) */}
+            {engineering.diagrams && engineering.diagrams.length > 0 && (
+              <div className="p-8 rounded-2xl border border-white/10 bg-white/[0.02] mb-12">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/5">
+                  <div className="flex items-center gap-3">
+                    <Database className="w-5 h-5 text-cyan-400" />
+                    <h3 className="text-lg font-bold text-white">Architecture & Verification Diagrams</h3>
+                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                    Verified System Specs
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-8">
+                  {engineering.diagrams.map((diagram, idx) => (
+                    <div key={idx} className="rounded-2xl border border-white/10 bg-black/60 overflow-hidden">
+                      <div className="px-6 py-4 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <span className="text-[10px] font-mono tracking-widest text-cyan-400 block uppercase">
+                            {diagram.subtitle}
+                          </span>
+                          <h4 className="text-base font-semibold text-white">{diagram.title}</h4>
+                        </div>
+                      </div>
+                      <div className="bg-white p-4 md:p-6 flex items-center justify-center">
+                        <img
+                          src={diagram.src}
+                          alt={diagram.title}
+                          className="w-full max-h-[520px] object-contain"
+                        />
+                      </div>
+                      <div className="px-6 py-4 bg-zinc-950/80">
+                        <p className="text-xs text-zinc-400 font-light leading-relaxed">{diagram.caption}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Product Screenshots Gallery (When Present) */}
+            {engineering.screenshots && engineering.screenshots.length > 0 && (
+              <div className="p-8 rounded-2xl border border-white/10 bg-white/[0.02] mb-12">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/5">
+                  <div className="flex items-center gap-3">
+                    <Layers className="w-5 h-5 text-emerald-400" />
+                    <h3 className="text-lg font-bold text-white">Verified Interface & Feature Gallery</h3>
+                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                    Production Captures
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {engineering.screenshots.map((shot, idx) => (
+                    <div key={idx} className="rounded-xl border border-white/10 bg-black/50 overflow-hidden group">
+                      <div className="aspect-video overflow-hidden bg-zinc-950 border-b border-white/5">
+                        <img
+                          src={shot.src}
+                          alt={shot.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      </div>
+                      <div className="p-5 space-y-1.5">
+                        <h4 className="text-sm font-semibold text-white">{shot.title}</h4>
+                        <p className="text-xs text-zinc-400 font-light leading-relaxed">{shot.caption}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Relevance to Forward Deployed Engineering */}
             <div className="p-6 md:p-8 rounded-2xl border border-emerald-500/20 bg-emerald-950/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -581,7 +723,54 @@ export default function ProjectDetailPage({ project, relatedProjects = [] }: Pro
           </div>
 
           {project.metrics && project.metrics.length > 0 ? (
-            <CaseStudyCharts metrics={project.metrics} />
+            <>
+              <CaseStudyCharts metrics={project.metrics} />
+              {engineering?.benchmarks && engineering.benchmarks.length > 0 && (
+                <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
+                  <div className="px-6 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <Activity className="w-4 h-4 text-emerald-400" />
+                      <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+                        Per-Subject Evaluation Telemetry (evaluation_results.json)
+                      </h3>
+                    </div>
+                    <span className="text-[11px] font-mono text-emerald-400">
+                      6/6 Full-Paper Pass · 8.4 tok/s Mean · 184.2s Total
+                    </span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead className="border-b border-white/10 bg-black/40 text-zinc-400 font-mono uppercase">
+                        <tr>
+                          <th className="py-3.5 px-6">Subject</th>
+                          <th className="py-3.5 px-6">Evaluated Topic</th>
+                          <th className="py-3.5 px-6">Scheme</th>
+                          <th className="py-3.5 px-6">SLM Latency</th>
+                          <th className="py-3.5 px-6">Jaccard PYQ Match</th>
+                          <th className="py-3.5 px-6">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/5 text-zinc-300">
+                        {engineering.benchmarks.map((row, idx) => (
+                          <tr key={idx} className="hover:bg-white/[0.02]">
+                            <td className="py-3.5 px-6 font-medium text-white">{row.subject}</td>
+                            <td className="py-3.5 px-6 text-zinc-400">{row.topic}</td>
+                            <td className="py-3.5 px-6 font-mono">{row.marks} Marks</td>
+                            <td className="py-3.5 px-6 font-mono">{row.latencySec.toFixed(1)}s</td>
+                            <td className="py-3.5 px-6 font-mono text-cyan-300">{row.pyqMatchPct.toFixed(1)}%</td>
+                            <td className="py-3.5 px-6">
+                              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-300">
+                                {row.status}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </>
           ) : (
             <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
               {project.results && project.results.length > 0 ? (

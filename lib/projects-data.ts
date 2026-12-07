@@ -78,8 +78,17 @@ export const getFeaturedProjects = async (): Promise<Project[]> => {
   return result.map(mapProject)
 }
 
+const SLUG_ALIASES: Record<string, string> = {
+  "nexus-ai": "kaizen-ai",
+}
+
 export const getProjectBySlug = async (slug: string): Promise<Project | undefined> => {
-  const [project] = await db.select().from(projectsSchema).where(eq(projectsSchema.slug, slug)).limit(1)
+  const normalizedSlug = SLUG_ALIASES[slug.toLowerCase()] || slug
+  const [project] = await db.select().from(projectsSchema).where(eq(projectsSchema.slug, normalizedSlug)).limit(1)
+  if (!project && normalizedSlug !== slug) {
+    const [fallback] = await db.select().from(projectsSchema).where(eq(projectsSchema.slug, slug)).limit(1)
+    return fallback ? mapProject(fallback) : undefined
+  }
   return project ? mapProject(project) : undefined
 }
 

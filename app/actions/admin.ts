@@ -280,6 +280,25 @@ export async function getGeoStats(days = 30) {
   }
 }
 
+export async function getAvailablePaths() {
+  await verifyAuth()
+
+  try {
+    const rawPaths = await db
+      .selectDistinct({ pathname: pageViews.pathname })
+      .from(pageViews)
+
+    const paths = rawPaths.map((p) => p.pathname).filter(Boolean)
+    if (!paths.includes("/")) {
+      paths.unshift("/")
+    }
+    return paths
+  } catch (error) {
+    console.error("Failed to get available paths:", error)
+    return ["/"]
+  }
+}
+
 export async function getHeatmapClicks(pathname: string, days = 30) {
   await verifyAuth()
 

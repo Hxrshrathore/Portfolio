@@ -1,33 +1,25 @@
-import { db } from "@/lib/db"
-import { pageViews } from "@/lib/db/schema"
 import {
   getDailyPageViews,
   getUTMStats,
   getDeviceStats,
   getTopContent,
   getGeoStats,
+  getAvailablePaths,
 } from "@/app/actions/admin"
 import AnalyticsDashboardClient from "@/components/admin/analytics-dashboard-client"
 
 export const revalidate = 0 // dynamically rendered
 
 export default async function AdminAnalyticsPage() {
-  // Fetch initial 30 days data
-  const views = await getDailyPageViews(30)
-  const utm = await getUTMStats(30)
-  const devices = await getDeviceStats(30)
-  const content = await getTopContent(30)
-  const geo = await getGeoStats(30)
-
-  // Fetch unique pathnames for heatmap dropdown selection
-  const rawPaths = await db
-    .selectDistinct({ pathname: pageViews.pathname })
-    .from(pageViews)
-  
-  const availablePaths = rawPaths.map((p) => p.pathname).filter(Boolean)
-  if (!availablePaths.includes("/")) {
-    availablePaths.unshift("/")
-  }
+  // Fetch initial 30 days data in parallel with safe error fallbacks
+  const [views, utm, devices, content, geo, availablePaths] = await Promise.all([
+    getDailyPageViews(30),
+    getUTMStats(30),
+    getDeviceStats(30),
+    getTopContent(30),
+    getGeoStats(30),
+    getAvailablePaths(),
+  ])
 
   return (
     <div className="space-y-6">

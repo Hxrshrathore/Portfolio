@@ -21,6 +21,36 @@ export interface CaseStudyEngineeringDetails {
   verifiedDeliverables: string[]
   liveLink?: string
   githubUrl?: string
+  videoDemo?: {
+    src: string
+    poster?: string
+    caption: string
+  }
+  diagrams?: {
+    src: string
+    title: string
+    subtitle: string
+    caption: string
+  }[]
+  screenshots?: {
+    src: string
+    title: string
+    caption: string
+  }[]
+  benchmarks?: {
+    subject: string
+    topic: string
+    marks: number
+    latencySec: number
+    pyqMatchPct: number
+    status: string
+  }[]
+  userIssuesResolved?: {
+    issue: string
+    rootCause: string
+    resolution: string
+    evidence: string
+  }[]
 }
 
 export const FEATURED_CASE_STUDIES: Record<string, CaseStudyEngineeringDetails> = {
@@ -99,43 +129,147 @@ export const FEATURED_CASE_STUDIES: Record<string, CaseStudyEngineeringDetails> 
     ],
     liveLink: "https://kiitfest-preview.vercel.app/"
   },
-  "nexus-ai": {
-    slug: "nexus-ai",
-    headline: "AI-Augmented Contextual Workflow Assistant",
-    role: "Applied AI Engineer & Full-Stack Developer",
-    clientOrOrg: "Independent Engineering Exploration",
+  "kaizen-ai": {
+    slug: "kaizen-ai",
+    headline: "Hybrid Academic Intelligence, Combinatorial Exam Synthesis & Biometric Burnout Co-Pilot",
+    role: "Lead Full-Stack & Applied AI Systems Architect",
+    clientOrOrg: "Kaizen AI (formerly Nexus) · KIIT School of Electronics Engineering",
     timeline: "2025 - 2026",
     category: "Applied AI",
-    architectureSummary: "Applied LLM application orchestrating contextual prompt templates, structured output parsing, and conversational memory with streaming UI feedback.",
-    coreProblem: "Users frequently struggle to extract actionable summaries and structured schemas from unstructured notes without wrestling with brittle manual prompt engineering.",
+    architectureSummary: "Four-tier privacy-preserving academic platform combining browser-local pdfjs-dist grade parsing, Next.js 16 + Prisma 6 + Neon PostgreSQL (15 relational models), Upstash Redis + Vector (10 req/min rate limiter & recrop staging), and a Heterogeneous Model Router cascading local 4-bit Q4_K_M Llama-3.2-3B GGUF (8.4 tok/s on FastAPI) with cloud NVIDIA Nemotron-30B Reasoning and Gemini Flash-Lite.",
+    coreProblem: "Undergraduate students lacked unified tooling that protects raw semester grade PDFs under DPDP Act 2023 while combining SGPA/CGPA forecasting, rubric-valid previous-year question (PYQ) synthesis, and objective physiological burnout prediction.",
     systemDesign: [
-      "Inference Gateway: Node.js server route invoking LLM endpoints with configurable temperature and token limits.",
-      "Streaming Response Handler: Server-Sent Events (SSE) pipe streaming tokens directly into React state for low-latency perceived response.",
-      "JSON Schema Enforcement: Post-processing parser validating returned payload structures against Zod definitions.",
-      "Error Recovery: Exponential backoff on rate-limited model calls with user-facing degraded mode indicators."
+      "Tier 1 (Zero-Upload Client Edge): pdfjs-dist extracts credits, SGPA, and subject grades directly inside the browser (lib/pdfParser.ts) so raw academic transcripts never hit external storage.",
+      "Tier 2 (Application & Auth Boundary): Next.js 16.3.3 App Router with React 19.2.8 enforces @kiit.ac.in Google OAuth 2.0, HS256 JWT cookies, 6-tier RBAC, and Upstash Redis sliding-window rate limiting (10 req/min).",
+      "Tier 3 (Relational & Biometric Data Plane): 15-model Prisma 6.12.0 schema on Neon Serverless PostgreSQL + Upstash Vector (1536-dim embeddings) ingesting HealthKit/Google Fit telemetry in <250ms.",
+      "Tier 4 (Heterogeneous Model Router & Knapsack Optimizer): lib/model-router.ts routes lightweight queries to a local FastAPI Llama-3.2-3B (Q4_K_M, IDLE_TIMEOUT=1800s) and escalates exam synthesis to nvidia/nemotron-3-nano-omni-30b-a3b-reasoning (8,192 max tokens) with Gemini Flash-Lite and OpenRouter fallbacks, validated by Knapsack IP optimization and lexical Jaccard provenance matching."
     ],
     technicalDecisions: [
       {
-        decision: "Streaming SSE over polling or single-payload responses",
-        rationale: "Drastically reduced Time-to-First-Token (TTFT) from 4s down to 350ms, maintaining engagement.",
-        tradeOff: "Requires resilient client-side stream chunk reconstruction and reconnection handling."
+        decision: "Knapsack Integer-Programming Optimizer + Jaccard Verifier over raw LLM paper prompting",
+        rationale: "Unconstrained LLMs frequently broke 50-mark End-Sem (8 Qs across 4 sections + compulsory 5x2m Q1) and 20-mark Mid-Sem rubrics or hallucinated out-of-syllabus questions. lib/exam-combinatorial-engine.ts + lib/paper-verification-engine.ts enforce Bloom L1-L6 & CO1-CO5 weights and verify 75.1%-88.0% PYQ provenance.",
+        tradeOff: "Requires structured PYQ segmentation (4-stage OCR + HITL J/K/A/R review keyboard workflow) before a subject enters the autonomous synthesis pool."
       },
       {
-        decision: "Deterministic JSON schema prompting with strict validation",
-        rationale: "Ensures downstream application components receive dependable types without runtime errors.",
-        tradeOff: "Slightly increased prompt token overhead for system instruction framing."
+        decision: "Hybrid Local Q4_K_M SLM (FastAPI) + 10s Cloud Escalation Cascade",
+        rationale: "Cloud reasoning endpoints exhibited cold-start queue spikes during peak exam periods. Keeping Llama-3.2-3B lazy-loaded locally eliminates per-token cloud cost on routine study chats while 10s AbortSignal timeouts (commit 415cec8b) fail over heavy paper synthesis cleanly.",
+        tradeOff: "Local 4-bit GGUF throughput averages 8.4 tok/s (26.5s-45.3s per full paper on CPU/edge hardware), mitigated by SSE streaming and background idle unload."
+      },
+      {
+        decision: "100% Client-Side PDF Parsing (pdfjs-dist) with Pattern Recovery",
+        rationale: "Complies strictly with India's Digital Personal Data Protection (DPDP) Act 2023 by ensuring raw institutional PDFs remain strictly on the student's device.",
+        tradeOff: "DOM canvas/text-layer variance across older SAP portal exports required regex normalization for multi-line subject codes and credit weights."
+      },
+      {
+        decision: "Deterministic Circadian & Biometric Burnout Scoring (<250ms) over Black-Box ML",
+        rationale: "lib/burnout-engine.ts computes reproducible 0-100 burnout risk from sleepHours vs 7.75h baseline, consecutive deprivation (<6h), RHR (>74/80 bpm), HRV (<35/45 ms), deep sleep (<40m), and 75% attendance margin with instant explainability.",
+        tradeOff: "Relies on explicit threshold calibration rather than online neural personalization across heterogeneous wearables."
       }
     ],
-    debuggingChallenge: "Fixed malformed JSON generation when models streamed truncated closing brackets by implementing an incremental stream-tolerant parsing state machine.",
-    securityAndReliability: "API keys are strictly isolated in server-only execution environments; input sanitization prevents prompt injection into internal system instructions.",
-    fdeRelevance: "Demonstrates practical applied AI capability: bridging raw foundation model APIs with dependable UI states and schema validation.",
+    debuggingChallenge: "During pre-exam user testing, five critical production failure modes surfaced: (1) local FastAPI startup blocked on 3B GGUF weights causing timeouts -> switched to on-demand lazy load + 1800s auto-unload (49b8190f); (2) NVIDIA NIM stalls hung SSE streams -> implemented 10s AbortSignal failover cascade (415cec8b); (3) WebGL MorphOrb re-mounted per streamed token and clipped reasoning overlays on mobile -> fixed ref lifecycle & flex viewport bounds (79f7e62a); (4) NextAuth origin mismatch + noise shader 402s in prod -> hardened dynamic OAuth origin resolution (956a3697); (5) Neon serverless pooling drops -> migrated Prisma onto @prisma/adapter-neon.",
+    securityAndReliability: "@kiit.ac.in institutional domain verification on Google OAuth 2.0, HS256 JWT signed cookies, 6-role RBAC (Student -> Moderator -> Super Admin), Upstash Redis 10 req/min rate limiting, server-only AI provider credentials, and zero server persistence of raw grade PDFs.",
+    fdeRelevance: "Demonstrates full lifecycle Forward Deployed Engineering: turning regulatory privacy constraints (DPDP 2023), university rubric invariants, wearable webhooks, and brittle third-party inference endpoints into a resilient, benchmarked product live in production.",
     verifiedDeliverables: [
-      "Streaming Token UI with Cursor Animation",
-      "Structured JSON Extraction Engine",
-      "Session Context Management",
-      "Resilient Model Failover & Error Handling"
+      "4-Tier Hybrid Next.js 16 + FastAPI SLM Architecture",
+      "Knapsack End-Sem/Mid-Sem Paper Generator & Jaccard PYQ Verifier (82.03% Mean Match)",
+      "Zero-Upload Browser Grade Report Parser (pdfjs-dist)",
+      "<250ms Circadian Burnout & 75% Attendance Guard Engine",
+      "4-Stage OCR + HITL Review Pipeline (J/K/A/R Keyboard Triage)"
     ],
-    liveLink: "https://nexus-ai-v1-3.vercel.app/"
+    liveLink: "https://kaizen-topaz-six.vercel.app/",
+    githubUrl: "https://github.com/Hxrshrathore/Kaizen",
+    videoDemo: {
+      src: "/projects/kaizen/homepage-demo.mp4",
+      poster: "/projects/kaizen/screen_hero.png",
+      caption: "End-to-end Kaizen AI interactive walkthrough (86s capture): SGPA Target Simulator, System Modules, 4-Tier Connected Intelligence flow, and Dark Mode mobile preview."
+    },
+    diagrams: [
+      {
+        src: "/projects/kaizen/report_image1.png",
+        title: "Four-Tier Hybrid System Architecture",
+        subtitle: "TIER 1 EDGE -> TIER 2 APP -> TIER 3 NEON/REDIS -> TIER 4 SLM + CLOUD",
+        caption: "Client browser executes zero-upload pdfjs-dist parsing before hitting the Next.js 16 RBAC/Redis boundary, 15-model Neon Postgres + Upstash Vector store, and heterogeneous local GGUF + Nemotron/Gemini router."
+      },
+      {
+        src: "/projects/kaizen/report_image3.png",
+        title: "4-Stage PYQ Ingestion & HITL Pipeline",
+        subtitle: "OCR SEGMENTATION -> PYQ VECTOR STORE -> J/K/A/R TRIAGE -> KNAPSACK VERIFIER",
+        caption: "Semi-automated verification flow pairing raw PYQ PDF cropping and Redis staging with single-keystroke human triage before combinatorial paper synthesis."
+      },
+      {
+        src: "/projects/kaizen/report_image2.png",
+        title: "Local SLM Latency vs. PYQ Similarity Benchmark",
+        subtitle: "6-SUBJECT EVALUATION SUITE · 8.4 TOK/S MEAN · 82.03% MEAN JACCARD MATCH",
+        caption: "Measured local Llama-3.2-3B Q4_K_M generation latency (26.5s-45.3s) alongside lexical Jaccard similarity against real historical exam corpora (75.1%-88.0%)."
+      }
+    ],
+    screenshots: [
+      {
+        src: "/projects/kaizen/screen_mobile_simulator.png",
+        title: "SGPA Target Simulator & Mobile Cockpit",
+        caption: "Interactive mobile target ring projecting required semester credits, streak milestones, and grade leverage."
+      },
+      {
+        src: "/projects/kaizen/screen_modules.png",
+        title: "Six Deterministic & AI System Modules",
+        caption: "SGPA Simulator, Optimization Engine, Neural Advisor, Focus Kaizen Pomodoro, Grade Ingestion, and Cognitive Sync."
+      },
+      {
+        src: "/projects/kaizen/screen_connected_intelligence.png",
+        title: "Connected Intelligence Live Pipeline",
+        caption: "Real-time node topology linking Apple Health, Google Classroom, and SAP PDFs through Upstash Redis/Vector into the Model Router."
+      },
+      {
+        src: "/projects/kaizen/screen_protocol.png",
+        title: "The Protocol (Ingest -> Analyze -> Execute)",
+        caption: "Three-stage student onboarding turning raw institutional PDFs into daily focus and recovery actions."
+      },
+      {
+        src: "/projects/kaizen/screen_dark_mode.png",
+        title: "Adaptive Dark Mode Interface",
+        caption: "High-contrast dark surface built for late-night exam prep with reduced glare and consistent state synchronization."
+      }
+    ],
+    benchmarks: [
+      { subject: "Data Structures", topic: "Graph Traversal & Tree Balancing", marks: 50, latencySec: 28.0, pyqMatchPct: 84.2, status: "PASS (6/6)" },
+      { subject: "Computer Networks", topic: "TCP Congestion Control & Subnetting", marks: 50, latencySec: 27.4, pyqMatchPct: 81.5, status: "PASS (6/6)" },
+      { subject: "Operating Systems", topic: "Deadlocks, Paging & CPU Scheduling", marks: 50, latencySec: 29.4, pyqMatchPct: 88.0, status: "PASS (6/6)" },
+      { subject: "Digital Electronics", topic: "K-Maps, Flip-Flops & Sequential Logic", marks: 50, latencySec: 27.5, pyqMatchPct: 79.4, status: "PASS (6/6)" },
+      { subject: "Software Engineering", topic: "SDLC Agile Models & CO/PO Mapping", marks: 50, latencySec: 45.3, pyqMatchPct: 84.0, status: "PASS (6/6)" },
+      { subject: "Microprocessors", topic: "8086 Architecture & Interrupt Servicing", marks: 50, latencySec: 26.5, pyqMatchPct: 75.1, status: "PASS (6/6)" }
+    ],
+    userIssuesResolved: [
+      {
+        issue: "Raw Transcript Privacy Leak Risk (DPDP Act 2023)",
+        rootCause: "Students hesitated uploading official institutional SAP grade PDFs to third-party cloud servers.",
+        resolution: "Moved full PDF extraction into the browser using pdfjs-dist (lib/pdfParser.ts) so raw files never leave local memory.",
+        evidence: "lib/pdfParser.ts · Zero server PDF uploads"
+      },
+      {
+        issue: "LLM Exam Papers Violated University Mark Schemas",
+        rootCause: "Pure prompting drifted from mandatory 50-mark End-Sem (8 Qs / 4 sections + Q1 5x2m) and CO/Bloom distributions.",
+        resolution: "Built deterministic Knapsack IP optimizer + lexical Jaccard verifier enforcing strict 70%-90% historical PYQ provenance.",
+        evidence: "lib/exam-combinatorial-engine.ts · 82.03% mean match"
+      },
+      {
+        issue: "NVIDIA NIM Cloud Stalls & Local GGUF Cold-Start Freeze",
+        rootCause: "30B reasoning endpoint queued >10s under load while FastAPI blocked server startup pre-loading 3B weights.",
+        resolution: "Added 10s AbortSignal waterfall fallback to Gemini Flash-Lite and switched FastAPI to lazy-load GGUF with 1800s auto-unload.",
+        evidence: "commits 415cec8b & 49b8190f · 6/6 eval pass"
+      },
+      {
+        issue: "MorphOrb WebGL Flicker & Reasoning Overlay Clipping on Mobile",
+        rootCause: "Streaming chain-of-thought updates triggered canvas remounts and fixed-height modals clipped on small viewports.",
+        resolution: "Refactored MorphOrb to a persistent ref-driven canvas via @assistant-ui/react with dynamic flex reasoning containers.",
+        evidence: "commit 79f7e62a · UI telemetry"
+      },
+      {
+        issue: "Production OAuth Origin Mismatch, Shader 402 & Recrop 404s",
+        rootCause: "Hardcoded localhost callbacks broke Vercel OAuth; external shader CDN returned 402; OCR crop state desynced.",
+        resolution: "Resolved dynamic OAuth request origins, removed failing external shader dependency, and staged crops via Upstash Redis.",
+        evidence: "commits 956a3697 & 49b8190f"
+      }
+    ]
   },
   "rcoe-data-extraction": {
     slug: "rcoe-data-extraction",
@@ -202,7 +336,7 @@ export const UNLISTED_PROJECT_SLUGS = new Set([
 ])
 
 // Slugs of the top featured case studies
-export const FEATURED_SLUGS = ["nutgram", "kiitfest", "nexus-ai", "rcoe-data-extraction"]
+export const FEATURED_SLUGS = ["nutgram", "kiitfest", "kaizen-ai", "rcoe-data-extraction"]
 
 // Slugs of verified client & institutional production systems
 export const PRODUCTION_PROJECT_SLUGS = new Set([
@@ -226,14 +360,15 @@ export const PRODUCTION_PROJECT_SLUGS = new Set([
   "rcoe-data-extraction",
   "rcoe-flask-sql2excel",
   "rcoe",
-  "rcoe-rajasthan"
+  "rcoe-rajasthan",
+  "kaizen-ai",
+  "nexus-ai"
 ])
 
 // Slugs of clearly designated prototypes and experimental lab systems
 export const LAB_PROTOTYPE_SLUGS = new Set([
   "aerolux",
   "rathore-developers",
-  "nexus-ai",
   "verinews",
   "viral-arc-mbti",
   "digital-viking",
